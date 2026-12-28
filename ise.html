@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotePulse AI — Study Notes Landing Page</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121930;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #6366f1;
+      --border: #253054;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap;
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a, footer a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover, footer a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+    }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .page-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .hero { padding: 56px 0 72px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .pricing { padding: 56px 0 80px; }
+    .pricing h2 { text-align: center; margin-bottom: 32px; font-size: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .card.featured { border-color: var(--accent); }
+    .price { font-size: 2rem; font-weight: 700; }
+    .card ul { list-style: none; display: grid; gap: 8px; color: var(--muted); flex: 1; }
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <strong>NotePulse AI</strong>
+      <ul class="nav-links">
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#footer">Docs</a></li>
+      </ul>
+      <a class="btn" href="#pricing">Start Free</a>
+    </nav>
+
+    <div class="page-bar">
+      <a href="Projects.html" class="back-link">← Back to Projects</a>
+    </div>
+
+    <section class="hero">
+      <h1>Turn 2-hour lectures into clean notes in 30 seconds.</h1>
+      <p>Record classes, extract key takeaways, and generate flashcards without pausing to type.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#pricing">Try Free</a>
+        <a class="btn btn-ghost" href="#pricing">Compare Plans</a>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2>Simple Pricing</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Starter</h3>
+          <div class="price">$0<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+          <ul>
+            <li>300 transcription mins/mo</li>
+            <li>Basic AI summaries</li>
+            <li>3 flashcard decks</li>
+          </ul>
+          <a class="btn btn-ghost" href="#">Choose Starter</a>
+        </div>
+        <div class="card featured">
+          <h3>Pro</h3>
+          <div class="price">$9<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+          <ul>
+            <li>Unlimited transcripts</li>
+            <li>Flashcards &amp; practice quizzes</li>
+            <li>PDF &amp; Markdown export</li>
+          </ul>
+          <a class="btn" href="#">Choose Pro</a>
+        </div>
+        <div class="card">
+          <h3>Team</h3>
+          <div class="price">$24<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+          <ul>
+            <li>Shared study workspaces</li>
+            <li>Notion & LMS sync</li>
+            <li>Role permissions</li>
+          </ul>
+          <a class="btn btn-ghost" href="#">Choose Team</a>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <div>
+        <strong>NotePulse AI</strong>
+        <p style="color:var(--muted);font-size:0.9rem;">Built for students and research teams.</p>
+      </div>
+      <div style="display:flex;gap:20px;">
+        <a href="Projects.html">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
